@@ -1,0 +1,54 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+logs
+*.log
+*.log.*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Environment files (never commit secrets)
+*.env
+*.env.local
+*.env.development
+*.env.production
+*.env.test
+
+# Build output
+dist/
+build/
+.cache/
+out/
+coverage/
+
+# Vue (Vite)
+.vue-cache/
+.vscode/
+*.local
+
+# Go
+go-back/main
+go-back/main.exe
+*.out
+
+# Docker
+*.tar
+docker-entrypoint.sh.save
+.docker/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# Git
+.git/
+.gitignore
