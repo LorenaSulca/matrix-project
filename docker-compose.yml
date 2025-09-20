@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  vue-front:
+    build:
+      context: ./vue-front
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - go-back
+      - node-back
+    environment:
+      VITE_API_GO_URL: http://go-back:8081/rotate
+      VITE_API_NODE_URL: http://localhost:3000/data
+
+  go-back:
+    build:
+      context: ./go-back
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8081:8081"
+    env_file: ./go-back/.env
+    depends_on:
+      - node-back
+
+  node-back:
+    build:
+      context: ./node-back
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file: ./node-back/.env
